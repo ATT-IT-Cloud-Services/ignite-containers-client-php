@@ -2372,6 +2372,30 @@ final class Client
      *
      * @param array<string, mixed>|null $body
      */
+    /** @return array<string, mixed> */
+    public function getNetworkPolicy(): array
+    {
+        return $this->request('GET', '/api/v1/network-policy');
+    }
+
+    /** @param array<string, mixed> $policy @return array<string, mixed> */
+    public function setNetworkPolicy(array $policy): array
+    {
+        return $this->request('PUT', '/api/v1/network-policy', $policy);
+    }
+
+    /** @param array<string, mixed> $document @return array<string, mixed> */
+    public function publishConnectDocument(array $document): array
+    {
+        return $this->request('POST', '/api/v1/ignite/connect', $document);
+    }
+
+    /** @return array<string, mixed> */
+    public function redeemConnectToken(string $token): array
+    {
+        return $this->request('POST', '/api/v1/ignite/connect/' . rawurlencode($token) . '/redeem', []);
+    }
+
     public function request(string $method, string $path, ?array $body = null): mixed
     {
         $url = $this->baseUrl . $path;
